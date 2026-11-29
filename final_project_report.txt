@@ -1,0 +1,128 @@
+
+# CAMPUSPE AI/ML INTERNSHIP PROJECT
+## Intelligent Resume–Job Suitability Prediction
+
+### 1. Project Overview
+This project develops a machine-learning prototype that evaluates
+candidate resumes against job descriptions.
+
+The system extracts skills and experience, calculates text similarity,
+and predicts one of three suitability classes:
+Suitable, Partially Suitable and Unsuitable.
+
+### 2. Dataset Description
+Dataset: Expanded synthetic resume-job dataset.
+Total records: 600
+Number of job roles: 8
+
+Suitability distribution:
+label
+Unsuitable            328
+Partially Suitable    247
+Suitable               25
+
+Job role distribution:
+job_role
+Java Developer           81
+Data Analyst             78
+Cloud Engineer           76
+Python Developer         74
+Web Developer            73
+Cybersecurity Analyst    73
+Business Analyst         73
+ML Engineer              72
+
+The dataset is synthetically generated. Its labels are based on
+a predefined scoring rubric and are not actual recruitment decisions.
+
+### 3. Data Preprocessing
+- Converted text to lowercase.
+- Removed unnecessary special characters.
+- Normalized whitespace.
+- Converted suitability labels into numerical values.
+- Saved the processed dataset.
+
+### 4. Feature Engineering
+The following features were used:
+- Skill overlap
+- Experience ratio
+- Experience gap
+- TF-IDF text similarity
+
+TF-IDF was fitted using training data only to avoid test-data leakage.
+
+### 5. Model Development
+Three machine-learning algorithms were compared:
+- Logistic Regression
+- Random Forest
+- Support Vector Machine (SVM)
+
+The data was split into training and testing subsets.
+A validation subset was used for model selection.
+
+### 6. Model Comparison
+              Model  Accuracy  Precision   Recall  F1 Score
+Logistic Regression  0.979167   0.985256 0.985256  0.985256
+      Random Forest  0.989583   0.993711 0.991667  0.992606
+                SVM  0.979167   0.984127 0.910256  0.941015
+
+### 7. Final Model Evaluation
+Classification report on the held-out test set:
+
+                    precision    recall  f1-score   support
+
+        Unsuitable       0.96      1.00      0.98        66
+Partially Suitable       0.98      0.94      0.96        49
+          Suitable       1.00      0.80      0.89         5
+
+          accuracy                           0.97       120
+         macro avg       0.98      0.91      0.94       120
+      weighted avg       0.97      0.97      0.97       120
+
+
+### 8. Error Analysis
+Five cases were reviewed:
+Four incorrect predictions and one challenging correct prediction.
+The analysis is saved in results/error_analysis.csv.
+
+### 9. Prediction System
+The predict(resume, job_description) function returns:
+- Match score
+- Suitability category
+- Matched skills
+- Missing skills
+- Experience assessment
+- Qualification assessment
+- Explanation
+
+### 10. User Interface
+A Gradio interface was developed to accept resume text,
+PDF resume uploads and job descriptions.
+
+### 11. Critical Thinking
+Six critical-thinking questions and responses are documented in:
+reports/critical_thinking.txt
+
+### 12. Limitations
+- The dataset is synthetic and may not represent real recruitment data.
+- Skill extraction relies on a predefined vocabulary.
+- Qualification matching is keyword-based.
+- The model does not yet fully represent mandatory job requirements.
+- Qualification was used in the synthetic label-generation rubric
+  but is not an explicit model input feature.
+- The match score is not a probability of getting hired.
+
+### 13. Future Improvements
+- Evaluate with diverse, properly labelled real-world data.
+- Improve skill extraction using NLP and semantic embeddings.
+- Add explicit qualification and mandatory-requirement features.
+- Tune hyperparameters using cross-validation.
+- Test on job roles not represented in training.
+- Monitor model performance after deployment.
+
+### 14. Conclusion
+The project demonstrates an end-to-end prototype for resume-job
+matching, including dataset preparation, feature engineering,
+model comparison, evaluation, error analysis and a basic user interface.
+
+Further validation is required before real recruitment use.

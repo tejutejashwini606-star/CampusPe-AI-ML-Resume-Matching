@@ -1,0 +1,38 @@
+
+CAMPUSPE AI/ML INTERNSHIP ASSIGNMENT
+CRITICAL THINKING
+
+1. Verifying model reliability:
+Accuracy alone is insufficient, especially with imbalanced classes.
+Evaluate precision, recall, macro F1-score, confusion matrix,
+stratified cross-validation and independent test performance.
+Our synthetic dataset does not establish real-world hiring accuracy.
+
+2. Identifying root causes:
+Compare actual and predicted labels and inspect skill overlap,
+experience ratio and text similarity. Five cases were reviewed,
+including four incorrect predictions and one challenging correct case.
+Results are saved in results/error_analysis.csv.
+
+3. Improving performance without additional data:
+Use hyperparameter tuning, cross-validation, improved TF-IDF settings,
+class weighting, skill normalization and additional relevant features.
+
+4. Handling unseen inputs:
+Use skill dictionaries, synonym mapping, semantic embeddings and
+NLP-based extraction. Test on job roles not represented in training.
+The current vocabulary-based extractor has limitations.
+
+5. Monitoring after deployment:
+Monitor prediction distributions, input changes, unknown skills,
+latency, system errors and verified precision, recall and F1-score.
+Use recruiter feedback to identify errors and investigate degradation.
+
+6. Three major limitations:
+- Synthetic data may not represent real recruitment decisions.
+- Skill extraction depends on a predefined vocabulary.
+- Qualification and contextual job requirements are limited.
+
+Improvements:
+Use properly labelled real-world data, NLP and semantic matching,
+and explicit qualification and mandatory-requirement features.

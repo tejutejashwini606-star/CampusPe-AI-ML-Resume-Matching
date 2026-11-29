@@ -1,0 +1,4 @@
+Candidate,Match Score,Suitability,Matched Skills,Missing Skills
+Candidate 1 - Strong Match,99.5,Suitable,"excel, pandas, power bi, python, sql",
+Candidate 2 - Partial Match,9.23,Unsuitable,python,"django, flask, git, sql"
+Candidate 3 - Weak Match,0.0,Unsuitable,,"linux, networking, python, sql"

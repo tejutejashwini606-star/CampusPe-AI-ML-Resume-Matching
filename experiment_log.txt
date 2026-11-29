@@ -1,0 +1,39 @@
+
+EXPERIMENT LOG
+
+Experiment 1:
+Created an initial small sample dataset for testing the workflow.
+
+Experiment 2:
+Generated a 600-record synthetic resume-job dataset.
+
+Experiment 3:
+Performed text preprocessing and numerical label encoding.
+
+Experiment 4:
+Created four features: skill overlap, experience ratio,
+experience gap and TF-IDF text similarity.
+
+Experiment 5:
+Compared Logistic Regression, Random Forest and SVM.
+
+Experiment 6:
+Selected the best model using validation macro F1-score.
+
+Experiment 7:
+Evaluated the selected model on a held-out test set.
+
+Experiment 8:
+Reviewed four incorrect predictions and one challenging
+correct prediction.
+
+Experiment 9:
+Created and tested the predict() function.
+
+Experiment 10:
+Developed a Gradio interface and PDF text extraction function.
+
+Note:
+The dataset is synthetic. Results measure performance on the
+generated data and should not be interpreted as real-world
+recruitment performance.
